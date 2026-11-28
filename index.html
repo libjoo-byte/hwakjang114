@@ -203,6 +203,11 @@ footer .disc{margin-top:14px;color:#7A8396;font-size:12px}
 .sh-b button:first-child{background:var(--navy);color:#fff}
 .bar a small{font-weight:500;font-size:12px;opacity:.85;display:block;line-height:1.1}
 .bar a .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.mh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mh figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mh img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mh figcaption{padding:12px 14px;font-size:14px;color:var(--sub)}.mh figcaption b{display:block;color:var(--navy);font-size:17px}
+@media(max-width:760px){.mh{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("in")),2500)</script>
 </head>
@@ -218,7 +223,7 @@ footer .disc{margin-top:14px;color:#7A8396;font-size:12px}
   </div>
  </div>
  <nav class="tabs wrap" id="tabs" aria-label="섹션">
-  <a href="#intro">분양핵심</a><a href="#spec">사업개요</a><a href="#benefit">임대혜택</a><a href="#site">단지안내</a><a href="#types">평면안내</a><a href="#community">커뮤니티</a><a href="#location">입지환경</a><a href="#video">홍보영상</a><a href="#docs">구비서류</a><a href="#contact">상담문의</a>
+  <a href="#intro">분양핵심</a><a href="#spec">사업개요</a><a href="#benefit">임대혜택</a><a href="#site">단지안내</a><a href="#types">평면안내</a><a href="#modelhouse">모델하우스</a><a href="#community">커뮤니티</a><a href="#location">입지환경</a><a href="#video">홍보영상</a><a href="#docs">구비서류</a><a href="#contact">상담문의</a>
  </nav>
 </header>
 
@@ -304,6 +309,16 @@ footer .disc{margin-top:14px;color:#7A8396;font-size:12px}
    <img width="900" height="429" class="zoom" id="timg" src="img/type-59A.jpg" alt="">
    <div class="tinfo"><h3 id="tname"></h3><div class="py" id="tpy"></div><dl id="tdl"></dl></div>
   </div>
+ </div></section>
+
+ <section id="modelhouse"><div class="wrap">
+  <div class="ttl rv"><small>모델하우스</small><h2>직접 다녀온 모델하우스</h2><p>확장단지114가 모델하우스에서 직접 찍은 사진이에요. 면적은 모델하우스 게시 기준입니다.</p></div>
+  <div class="mh rv">
+   <figure><img class="zoom" src="img/mh-59A.jpg" width="900" height="1200" alt="59A 모델하우스 입구와 면적 안내" loading="lazy"><figcaption><b>59㎡ A</b>1,068세대 · 전용 59.9023㎡</figcaption></figure>
+   <figure><img class="zoom" src="img/mh-59B.jpg" width="900" height="1200" alt="59B 평면 모형과 면적 안내" loading="lazy"><figcaption><b>59㎡ B</b>263세대 · 전용 59.8871㎡</figcaption></figure>
+   <figure><img class="zoom" src="img/mh-59C.jpg" width="900" height="1200" alt="59C 평면 모형과 면적 안내" loading="lazy"><figcaption><b>59㎡ C</b>199세대 · 전용 59.8374㎡</figcaption></figure>
+  </div>
+  <p class="note" style="text-align:center">방문 상담을 원하시면 모델하우스 동행 안내도 해드려요. ☎ 1877-5968</p>
  </div></section>
 
  <section id="community"><div class="wrap">
@@ -414,9 +429,9 @@ const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})(
 const sheet=$('#sheet');
 
 const types=[
- {k:'59A',py:'24.17',hh:'1,068',ex:'59.8439',jg:'20.0898',sp:'79.9337',gt:'47.3286',ct:'127.2623'},
- {k:'59B',py:'24.29',hh:'263',ex:'59.8288',jg:'20.4832',sp:'80.3120',gt:'47.3166',ct:'127.6286'},
- {k:'59C',py:'24.64',hh:'199',ex:'59.7565',jg:'21.7190',sp:'81.4755',gt:'47.2596',ct:'128.7351'},
+ {k:'59A',py:'24.17',hh:'1,068',ex:'59.9023',jg:'20.1824',sp:'80.0847',gt:'47.1433',ct:'127.2280'},
+ {k:'59B',py:'24.29',hh:'263',ex:'59.8871',jg:'20.4870',sp:'80.3741',gt:'47.1313',ct:'127.5054'},
+ {k:'59C',py:'24.64',hh:'199',ex:'59.8374',jg:'21.6932',sp:'81.5306',gt:'47.0923',ct:'128.6229'},
  {k:'84A',py:'33.97',hh:'623',ex:'84.7866',jg:'27.5420',sp:'112.3286',gt:'67.0551',ct:'179.3837'},
  {k:'84B',py:'34.00',hh:'367',ex:'84.7742',jg:'27.6454',sp:'112.4196',gt:'67.0454',ct:'179.4650'},
  {k:'84C',py:'34.17',hh:'220',ex:'84.9873',jg:'27.9836',sp:'112.9709',gt:'67.2138',ct:'180.1847'}];
