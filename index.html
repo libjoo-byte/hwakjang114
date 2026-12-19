@@ -234,8 +234,14 @@ footer{background:#0B1222;color:#C9CFDB;padding:40px 0 110px;font-size:15px;line
 #pop .ph h3 em{font-style:normal;color:var(--gold2)}
 #pop .ph p{margin:0;color:#C6CCDA;font-size:14px}
 #pop .px{position:absolute;top:8px;right:8px;z-index:2;color:#fff;background:rgba(15,27,54,.72);border-radius:50%}
-#pop .pimg img{display:block;width:100%;height:auto}
-#pop .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
+#pop .pgift{position:relative;overflow:hidden;text-align:center;padding:30px 20px 24px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#24386A 0%,var(--navy) 62%);border-bottom:3px solid var(--gold2)}
+#pop .pgift:before,#pop .pgift:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(201,174,124,.22);border-radius:50%;top:-90px;left:-70px}
+#pop .pgift:after{top:auto;left:auto;bottom:-110px;right:-80px;width:220px;height:220px}
+#pop .pg-ico{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(201,174,124,.15);color:var(--gold2);margin-bottom:10px}
+#pop .pgift small{display:block;color:#C6CCDA;font-size:13px;letter-spacing:.5px}
+#pop .pgift h3{margin:8px 0 14px;font-family:'Noto Serif KR',serif;font-size:24px;line-height:1.4;font-weight:900}
+#pop .pgift h3 em{font-style:normal;color:var(--gold2);font-size:30px}
+#pop .pg-tag{display:inline-block;margin:0;padding:6px 16px;border-radius:999px;background:var(--gold2);color:var(--navy);font-weight:900;font-size:14px}
 #pop form{padding:18px 22px 6px}
 #pop label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 5px}
 #pop input:not([type=checkbox]),#pop select{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff}
@@ -446,7 +452,12 @@ footer{background:#0B1222;color:#C9CFDB;padding:40px 0 110px;font-size:15px;line
 
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="pb">
  <button class="ibtn px" type="button" id="popX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
- <div class="pimg"><img src="img/popup-gift.jpg" width="852" height="601" alt="모델하우스 방문 예약시 특별 사은품 증정 - 선착순 소진시까지"><h3 id="popT" class="sr">모델하우스 방문 예약시 특별 사은품 증정 (선착순 소진시까지)</h3></div>
+ <div class="pgift">
+  <span class="pg-ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20v-3H2zM12 6v15M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S14 6 12 6z"/></svg></span>
+  <small>대광로제비앙 메가시티</small>
+  <h3 id="popT">모델하우스 방문 예약 시<br><em>특별 사은품 증정</em></h3>
+  <p class="pg-tag">선착순 · 소진 시 마감</p>
+ </div>
  <form id="pf" novalidate>
   <label for="pn">이름</label><input id="pn" autocomplete="name">
   <label for="pp">연락처</label><input id="pp" type="tel" inputmode="numeric" placeholder="'-' 빼고 입력" autocomplete="tel">
