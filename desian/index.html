@@ -110,7 +110,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 .box .s{color:var(--sub);font-size:13px}
 
 .agent{background:var(--navy);color:#fff}
-.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}
+.ag{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:clamp(28px,5vw,60px);align-items:start}
 .ag h2{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(28px,4.6vw,40px);line-height:1.3;font-weight:700}
 .ag h2 em{font-style:normal;color:var(--gold2)}
 .ag .d{color:#C5D3C9;margin:16px 0 26px}
@@ -246,6 +246,27 @@ footer{background:#0B1A14;color:#C5D3C9;padding:40px 0 110px;font-size:15px;line
 .f-addr{margin:18px 0 0;color:#A9B8AE;font-size:14px}
 .f-disc{list-style:none;margin:24px 0 0;padding:0;color:#A9B8AE;font-size:14px;line-height:1.8}
 @media(min-width:900px){footer{padding-bottom:40px}}
+#pop{position:fixed;inset:0;z-index:90;background:rgba(10,16,32,.62);display:none;align-items:center;justify-content:center;padding:18px}
+#pop.open{display:flex}
+#pop .pb{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#pop .ph{background:var(--navy);color:#fff;padding:26px 22px 22px;text-align:center}
+#pop .ph small{display:inline-block;color:var(--navy);background:var(--gold2);font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+#pop .ph h3{margin:12px 0 6px;font-family:'Noto Serif KR',serif;font-size:23px;line-height:1.35}
+#pop .ph h3 em{font-style:normal;color:var(--gold2)}
+#pop .ph p{margin:0;color:#C6CCDA;font-size:14px}
+#pop .px{position:absolute;top:6px;right:6px;color:#fff}
+#pop form{padding:18px 22px 6px}
+#pop label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 5px}
+#pop input:not([type=checkbox]),#pop select{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff}
+#pop .ag2{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12.5px;color:var(--sub);margin-top:12px}
+#pop .ag2 input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;padding:0}
+#pop .ag2{display:flex!important;text-align:left}
+#pop .go{width:100%;height:52px;margin-top:14px;border:0;border-radius:8px;background:var(--gold);color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+#pop .call{display:block;text-align:center;margin:10px 0 0;height:48px;line-height:48px;border:1px solid var(--navy);border-radius:8px;color:var(--navy);font-weight:700;text-decoration:none}
+#pop .pm{min-height:18px;margin:8px 0 0;font-size:13px;color:#B3261E;text-align:center}
+#pop .pf{display:flex;border-top:1px solid var(--line);margin-top:10px}
+#pop .pf button{flex:1;height:46px;border:0;background:var(--ivory);font:inherit;font-size:14px;color:var(--sub);cursor:pointer}
+#pop .pf button+button{border-left:1px solid var(--line);color:var(--navy);font-weight:700}
 </style>
 <script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("in")),2500)</script>
 </head>
@@ -407,16 +428,6 @@ footer{background:#0B1A14;color:#C5D3C9;padding:40px 0 110px;font-size:15px;line
  </div></section>
 
  <section id="contact" class="agent"><div class="wrap ag">
-  <div class="rv">
-   <h2>계약 전에 한 번 더 꼼꼼하게<br><em>확장단지114 공인중개사</em></h2>
-   <p class="d">남은 동·호 확인, 타입별 자금 계획, 견본주택 동행까지 도와드려요. 구미 신규 아파트·분양권 상담 전문.</p>
-   <div class="card">
-    <small>소장 · 공인중개사</small>
-    <div class="nm">주희경</div>
-    <a target="_top" href="tel:18775968">1877-5968</a>
-    <p>사무실 054-604-8689 · 경북 구미시 산동면 신당인덕3로 3, 우미린풀하우스 상가 103호</p>
-   </div>
-  </div>
   <form id="f" class="rv" novalidate>
    <h3>상담신청 · 견본주택 동행예약</h3>
    <label for="fn">이름</label><input id="fn" autocomplete="name" required>
@@ -454,6 +465,20 @@ footer{background:#0B1A14;color:#C5D3C9;padding:40px 0 110px;font-size:15px;line
  <a target="_top" href="tel:18775968"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t">전화연결<small>1877-5968</small></span></a>
 </div>
 
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="pb">
+ <button class="ibtn px" type="button" id="popX" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <div class="ph"><small>무료 상담</small><h3 id="popT">구미 파크원 데시앙<br><em>선착순 계약 상담</em></h3><p>남은 동·호와 타입별 분양가를 바로 안내해 드려요.</p></div>
+ <form id="pf" novalidate>
+  <label for="pn">이름</label><input id="pn" autocomplete="name">
+  <label for="pp">연락처</label><input id="pp" type="tel" inputmode="numeric" placeholder="'-' 빼고 입력" autocomplete="tel">
+  <label for="pt">관심 타입</label><select id="pt"><option>84㎡</option><option>98㎡</option><option>110㎡</option><option>분양권 매물</option><option>아직 모르겠어요</option></select>
+  <label class="ag2"><input type="checkbox" id="pa">상담을 위한 이름·연락처 수집에 동의합니다. (상담 목적 외 사용하지 않습니다)</label>
+  <button class="go" type="submit">문자로 상담 신청하기</button>
+  <a class="call" target="_top" href="tel:18775968">바로 전화하기 1877-5968</a>
+  <p class="pm" id="pmsg" role="status"></p>
+ </form>
+ <div class="pf"><button type="button" id="popDay">오늘 하루 보지 않기</button><button type="button" id="popClose">닫기</button></div>
+</div></div>
 <div id="sheet" role="dialog" aria-label="연락처"><div class="sh">
  <p class="sh-t" id="shT">전화 상담</p>
  <a class="sh-n" id="shN" target="_top" href="tel:18775968">1877-5968</a>
@@ -522,6 +547,28 @@ if(inFrame){document.addEventListener('click',e=>{const a=e.target.closest('a[hr
 $('#shClose').onclick=()=>sheet.classList.remove('open');
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});
 $('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sheet.dataset.n||'18775968');$('#shCopy').textContent='복사됨'}catch(e){$('#shCopy').textContent=$('#shN').textContent}setTimeout(()=>$('#shCopy').textContent=/^\d+$/.test(sheet.dataset.n)?'번호 복사':'내용 복사',2000)};
+
+const pop=$('#pop');
+const popKey='pop-hide-until-desian';
+let popHidden=false;try{popHidden=Date.now()<+(localStorage.getItem(popKey)||0)}catch(e){}
+const closePop=()=>pop.classList.remove('open');
+if(!popHidden)setTimeout(()=>{if(!menu.classList.contains('open'))pop.classList.add('open')},2500);
+$('#popX').onclick=closePop;$('#popClose').onclick=closePop;
+$('#popDay').onclick=()=>{try{const d=new Date();d.setHours(24,0,0,0);localStorage.setItem(popKey,d.getTime())}catch(e){}closePop()};
+pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+$('#pf').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#pn').value.trim(),p=$('#pp').value.replace(/\D/g,''),m=$('#pmsg');
+ if(!n||p.length<9){m.textContent='이름과 연락처를 입력해 주세요.';return}
+ if(!$('#pa').checked){m.textContent='개인정보 수집에 동의해 주세요.';return}
+ const tel=p.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');
+ const body=['[구미 파크원 데시앙 상담신청]','이름: '+n,'연락처: '+tel,'관심 타입: '+$('#pt').value].join('\n');
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ const url='sms:01038368689'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+ const a=document.createElement('a');a.href=url;a.target='_top';document.body.appendChild(a);a.click();a.remove();
+ m.style.color='var(--navy)';m.textContent='문자 앱이 열리면 전송 버튼만 눌러 주세요.';
+ if(inFrame){closePop();$('#shT').textContent='문자 상담';$('#shN').href=url;$('#shN').textContent='010-3836-8689';sheet.dataset.n=body;$('#shCopy').textContent='내용 복사';sheet.classList.add('open')}
+});
 }
 </script>
 </body>
